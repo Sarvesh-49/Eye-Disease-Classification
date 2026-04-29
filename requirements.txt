@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════
+#  Eye Disease Classification — Requirements
+#  Python >= 3.9 recommended
+# ═══════════════════════════════════════════════════
+
+# ── Deep Learning ──
+torch>=2.0.0
+torchvision>=0.15.0
+
+# ── Scientific Computing ──
+numpy>=1.23.0
+scipy>=1.10.0
+
+# ── Machine Learning Utilities ──
+scikit-learn>=1.2.0         # confusion_matrix, classification_report, accuracy_score
+
+# ── Visualisation ──
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# ── Image Processing ──
+Pillow>=9.5.0               # Image loading / resizing
+opencv-python>=4.7.0        # Optional: advanced image ops
+
+# ── Utilities ──
+tqdm>=4.65.0                # Progress bars
+pandas>=2.0.0               # Optional: tabular reporting
+
+# ── Web Framework ──
+flask>=3.0.0                # Web application framework
+
+# ═══════════════════════════════════════════════════
+#  INSTALL:
+#    pip install -r requirements.txt
+#
+#  GPU NOTE:
+#    For NVIDIA GPU support install:
+#    pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+# ═══════════════════════════════════════════════════

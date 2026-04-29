@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye Disease Classification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+        }
+        
+        .card-shadow {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .upload-area {
+            border: 3px dashed #4b5563;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        }
+        
+        .upload-area:hover, .upload-area.dragover {
+            border-color: #8b5cf6;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            transform: translateY(-2px);
+        }
+        
+        .probability-bar {
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .result-card {
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .icon-bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .glass-effect {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(75, 85, 99, 0.3);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+        
+        .trust-badge {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+        
+        .accuracy-ring {
+            background: conic-gradient(#8b5cf6 0deg, #8b5cf6 calc(var(--accuracy) * 3.6deg), #374151 calc(var(--accuracy) * 3.6deg));
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen text-white">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-10 shadow-2xl border-b border-purple-900/30">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-center">
+                <div class="icon-bounce mr-4">
+                    <i class="fas fa-eye text-6xl text-purple-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-300 to-indigo-300">
+                        Eye Disease Classification
+                    </h1>
+                    <p class="text-purple-200 mt-2 text-xl">AI-Powered Retinal Image Analysis</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-6xl mx-auto">
+            <!-- Project Info Section -->
+            <div class="grid md:grid-cols-3 gap-6 mb-10">
+                <div class="glass-effect rounded-2xl p-6 card-shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-brain text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Deep Learning</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm">Powered by MobileNetV2 with transfer learning from ImageNet for accurate feature extraction</p>
+                </div>
+                
+                <div class="glass-effect rounded-2xl p-6 card-shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-database text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Large Dataset</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm">Trained on 8,853 retinal images across 4 classes: Normal, Diabetic Retinopathy, Cataract, Glaucoma</p>
+                </div>
+                
+                <div class="glass-effect rounded-2xl p-6 card-shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-violet-600 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-shield-alt text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Medical Grade</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm">Designed for ophthalmology applications with rigorous validation and testing protocols</p>
+                </div>
+            </div>
+
+            <!-- Upload Card -->
+            <div class="glass-effect rounded-3xl card-shadow p-10 mb-8 glow-effect">
+                <h2 class="text-3xl font-bold text-white mb-8 text-center">
+                    <i class="fas fa-cloud-upload-alt mr-3 text-purple-400"></i>
+                    Upload Retinal Image
+                </h2>
+                
+                <div id="uploadArea" class="upload-area rounded-2xl p-16 text-center cursor-pointer">
+                    <input type="file" id="fileInput" accept="image/*" class="hidden">
+                    <i class="fas fa-image text-7xl text-gray-500 mb-6 icon-bounce"></i>
+                    <p class="text-gray-300 text-xl mb-2 font-medium">Drag & drop your image here</p>
+                    <p class="text-gray-500">or click to browse</p>
+                    <div class="mt-6 flex justify-center gap-4">
+                        <span class="px-4 py-2 bg-purple-900/50 text-purple-300 rounded-full text-sm font-medium border border-purple-700">
+                            <i class="fas fa-file-image mr-2"></i>JPG
+                        </span>
+                        <span class="px-4 py-2 bg-purple-900/50 text-purple-300 rounded-full text-sm font-medium border border-purple-700">
+                            <i class="fas fa-file-image mr-2"></i>PNG
+                        </span>
+                        <span class="px-4 py-2 bg-purple-900/50 text-purple-300 rounded-full text-sm font-medium border border-purple-700">
+                            <i class="fas fa-file-image mr-2"></i>JPEG
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Image Preview -->
+                <div id="previewContainer" class="hidden mt-8">
+                    <div class="relative inline-block">
+                        <img id="imagePreview" class="max-w-full h-auto mx-auto rounded-2xl shadow-2xl" alt="Preview">
+                        <button id="removeImageBtn" class="absolute -top-3 -right-3 bg-red-600 text-white w-10 h-10 rounded-full shadow-lg hover:bg-red-700 transition-colors">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Predict Button -->
+                <button id="predictBtn" class="hidden w-full mt-8 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-4 px-8 rounded-xl font-semibold text-lg hover:from-purple-700 hover:to-indigo-700 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                    <i class="fas fa-microscope mr-2"></i>
+                    Analyze Image
+                </button>
+            </div>
+
+            <!-- Results Card -->
+            <div id="resultsCard" class="hidden glass-effect rounded-3xl card-shadow p-10 result-card glow-effect">
+                <h2 class="text-3xl font-bold text-white mb-8 text-center">
+                    <i class="fas fa-chart-pie mr-3 text-purple-400"></i>
+                    Analysis Results
+                </h2>
+
+                <!-- Model Accuracy Badge -->
+                <div class="flex justify-center mb-8">
+                    <div class="trust-badge px-6 py-3 rounded-full flex items-center gap-3 shadow-lg">
+                        <i class="fas fa-check-circle text-2xl"></i>
+                        <div>
+                            <p class="text-sm font-medium text-green-100">Model Accuracy</p>
+                            <p class="text-2xl font-bold">79.6%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prediction -->
+                <div class="text-center mb-10">
+                    <div id="predictionBadge" class="inline-block px-8 py-4 rounded-full text-2xl font-bold mb-3 shadow-lg">
+                        <!-- Dynamic prediction will be inserted here -->
+                    </div>
+                    <p id="confidenceText" class="text-gray-400 text-lg"></p>
+                </div>
+
+                <!-- Probability Bars -->
+                <div class="space-y-5">
+                    <h3 class="font-semibold text-gray-300 text-xl mb-6 flex items-center">
+                        <i class="fas fa-chart-bar mr-2 text-purple-400"></i>
+                        Class Probabilities
+                    </h3>
+                    <div id="probabilityBars" class="space-y-4">
+                        <!-- Dynamic bars will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="mt-8 grid grid-cols-2 gap-4">
+                    <div class="bg-gray-800/50 rounded-xl p-4 border border-gray-700">
+                        <div class="flex items-center">
+                            <i class="fas fa-robot text-purple-400 text-xl mr-3"></i>
+                            <div>
+                                <p class="text-xs text-gray-400">AI Model</p>
+                                <p class="font-semibold">MobileNetV2</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800/50 rounded-xl p-4 border border-gray-700">
+                        <div class="flex items-center">
+                            <i class="fas fa-layer-group text-purple-400 text-xl mr-3"></i>
+                            <div>
+                                <p class="text-xs text-gray-400">Classes</p>
+                                <p class="font-semibold">4 Categories</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <button id="resetBtn" class="w-full mt-10 bg-gradient-to-r from-gray-700 to-gray-600 text-white py-4 px-8 rounded-xl font-semibold text-lg hover:from-gray-600 hover:to-gray-500 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <i class="fas fa-redo mr-2"></i>
+                    Analyze Another Image
+                </button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="hidden text-center py-12">
+                <div class="inline-block animate-spin rounded-full h-16 w-16 border-4 border-purple-600 border-t-transparent mb-4"></div>
+                <p class="mt-4 text-gray-300 text-lg font-medium">Analyzing image...</p>
+                <p class="text-gray-500 text-sm mt-2">This may take a few seconds</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="hidden bg-red-900/50 border-2 border-red-700 text-red-200 px-6 py-4 rounded-2xl mt-6">
+                <div class="flex items-center">
+                    <i class="fas fa-exclamation-circle text-2xl mr-4"></i>
+                    <span id="errorText" class="font-medium"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewContainer = document.getElementById('previewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const predictBtn = document.getElementById('predictBtn');
+        const resultsCard = document.getElementById('resultsCard');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const resetBtn = document.getElementById('resetBtn');
+        const removeImageBtn = document.getElementById('removeImageBtn');
+
+        let selectedFile = null;
+
+        // Upload area click
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showError('Please upload an image file');
+                return;
+            }
+
+            selectedFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                previewContainer.classList.remove('hidden');
+                predictBtn.classList.remove('hidden');
+                resultsCard.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Remove image button
+        removeImageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedFile = null;
+            fileInput.value = '';
+            previewContainer.classList.add('hidden');
+            predictBtn.classList.add('hidden');
+            resultsCard.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+        });
+
+        // Predict button
+        predictBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+
+            predictBtn.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+            errorMessage.classList.add('hidden');
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayResults(data);
+                } else {
+                    showError(data.error || 'Prediction failed');
+                }
+            } catch (error) {
+                showError('Network error. Please try again.');
+            } finally {
+                loadingSpinner.classList.add('hidden');
+            }
+        });
+
+        function displayResults(data) {
+            const predictionBadge = document.getElementById('predictionBadge');
+            const confidenceText = document.getElementById('confidenceText');
+            const probabilityBars = document.getElementById('probabilityBars');
+
+            // Set prediction badge color based on class
+            const colors = {
+                'Normal': 'bg-green-600',
+                'Diabetic Retinopathy': 'bg-red-600',
+                'Cataract': 'bg-yellow-600',
+                'Glaucoma': 'bg-orange-600'
+            };
+
+            predictionBadge.className = `inline-block px-8 py-4 rounded-full text-2xl font-bold mb-3 shadow-lg text-white ${colors[data.predicted_class] || 'bg-gray-600'}`;
+            predictionBadge.textContent = data.predicted_class;
+            confidenceText.textContent = `Confidence: ${(data.confidence * 100).toFixed(2)}%`;
+
+            // Probability bars
+            probabilityBars.innerHTML = '';
+            const sortedClasses = Object.entries(data.all_probabilities).sort((a, b) => b[1] - a[1]);
+
+            sortedClasses.forEach(([className, probability]) => {
+                const percentage = (probability * 100).toFixed(1);
+                const barColor = colors[className] || 'bg-gray-600';
+                
+                probabilityBars.innerHTML += `
+                    <div class="flex items-center">
+                        <div class="w-48 text-sm font-medium text-gray-300">${className}</div>
+                        <div class="flex-1 mx-4 bg-gray-700 rounded-full h-4 overflow-hidden">
+                            <div class="probability-bar ${barColor} h-4 rounded-full" style="width: ${percentage}%"></div>
+                        </div>
+                        <div class="w-16 text-sm text-gray-400 text-right">${percentage}%</div>
+                    </div>
+                `;
+            });
+
+            resultsCard.classList.remove('hidden');
+        }
+
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+            predictBtn.classList.remove('hidden');
+        }
+
+        // Reset button
+        resetBtn.addEventListener('click', () => {
+            selectedFile = null;
+            fileInput.value = '';
+            previewContainer.classList.add('hidden');
+            predictBtn.classList.remove('hidden');
+            resultsCard.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

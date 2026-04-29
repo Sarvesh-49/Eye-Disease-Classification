@@ -1,0 +1,12 @@
+Test Accuracy: 81.99%
+
+                      precision    recall  f1-score   support
+
+              Normal     0.8655    0.8803    0.8729       117
+Diabetic Retinopathy     0.9630    0.7723    0.8571       101
+            Cataract     0.7526    0.7228    0.7374       101
+            Glaucoma     0.7360    0.8932    0.8070       103
+
+            accuracy                         0.8199       422
+           macro avg     0.8293    0.8171    0.8186       422
+        weighted avg     0.8302    0.8199    0.8206       422
